@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tarefas Team</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Quadro da Equipe</h1>
+
+    <div class="controlo-tarefa">
+        <input type="text" id="input-nova-tarefa" placeholder="Nova tarefa..." onkeypress="verificarEnter(event)">
+        <label for="input-prioridade">Prioridade:</label>
+        <select id="input-prioridade">
+            <option value="baixa">Normal</option>
+            <option value="media">Importante</option>
+            <option value="alta">Urgente</option>
+        </select>
+        <button onclick="enviarNovaTarefa()">Adicionar</button>
+    </div>
+    
+    <div id="notificacoes"></div>
+
+    <div class="quadro">
+        <div class="coluna" id="todo" ondrop="soltar(event)" ondragover="permitirSoltar(event)">
+            <h2>A Fazer</h2>
+            <div class="lista-tarefas" id="lista-todo"></div>
+        </div>
+
+        <div class="coluna" id="doing" ondrop="soltar(event)" ondragover="permitirSoltar(event)">
+            <h2>Em Progresso</h2>
+            <div class="lista-tarefas" id="lista-doing"></div>
+        </div>
+
+        <div class="coluna" id="done" ondrop="soltar(event)" ondragover="permitirSoltar(event)">
+            <h2>Feito</h2>
+            <div class="lista-tarefas" id="lista-done"></div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
