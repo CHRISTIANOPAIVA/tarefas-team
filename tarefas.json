@@ -3,11 +3,17 @@
     "id": "1763761297472",
     "texto": "fazer web site",
     "prioridade": "baixa",
-    "status": "todo"
+    "status": "doing"
   },
   {
     "id": "1763909548229",
     "texto": "revisar código",
+    "prioridade": "baixa",
+    "status": "done"
+  },
+  {
+    "id": "1763913227565",
+    "texto": "fazer backend",
     "prioridade": "baixa",
     "status": "doing"
   }

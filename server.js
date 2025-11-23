@@ -2,12 +2,15 @@ const express = require('express');
 const http = require('http');
 const { Server } = require('socket.io');
 const fs = require('fs');
+const path = require('path');
 
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server);
 
-const ARQUIVO_DB = 'tarefas.json';
+// Em Vercel o sistema de arquivos é somente leitura, exceto /tmp.
+// Usamos /tmp quando VERCEL estiver definido para evitar erro de escrita.
+const ARQUIVO_DB = process.env.DATA_FILE || path.join(process.env.VERCEL ? '/tmp' : __dirname, 'tarefas.json');
 const PORT = process.env.PORT || 3000;
 
 app.use(express.static(__dirname));
@@ -16,21 +19,28 @@ let tarefas = [];
 
 // --- PERSISTÊNCIA DE DADOS ---
 function carregarTarefas() {
-    if (fs.existsSync(ARQUIVO_DB)) {
-        const dados = fs.readFileSync(ARQUIVO_DB);
-        try {
+    try {
+        if (fs.existsSync(ARQUIVO_DB)) {
+            const dados = fs.readFileSync(ARQUIVO_DB);
             tarefas = JSON.parse(dados);
-        } catch (e) {
-            tarefas = [];
+            return;
         }
-    } else {
-        tarefas = [];
-        salvarTarefas();
+    } catch (e) {
+        console.error('Erro ao ler tarefas salvas:', e);
     }
+
+    // Se não existe ou falhou a leitura, inicia vazio
+    tarefas = [];
+    salvarTarefas();
 }
 
 function salvarTarefas() {
-    fs.writeFileSync(ARQUIVO_DB, JSON.stringify(tarefas, null, 2));
+    try {
+        fs.mkdirSync(path.dirname(ARQUIVO_DB), { recursive: true });
+        fs.writeFileSync(ARQUIVO_DB, JSON.stringify(tarefas, null, 2));
+    } catch (e) {
+        console.error('Erro ao salvar tarefas:', e);
+    }
 }
 
 carregarTarefas();
